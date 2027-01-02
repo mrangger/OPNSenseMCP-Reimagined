@@ -28,6 +28,7 @@ import vpn from './vpn.js';
 import packetCapture from './packet-capture.js';
 import firmware from './firmware.js';
 import backups from './backups.js';
+import cron from './cron.js';
 import monit from './monit.js';
 import haproxy from './haproxy.js';
 import acme from './acme.js';
@@ -56,6 +57,7 @@ export const FEATURES: readonly Feature[] = [
   packetCapture,
   firmware,
   backups,
+  cron,
   monit,
   haproxy,
   acme,

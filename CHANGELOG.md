@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `get_crowdsec_status`, `list_crowdsec_alerts` and `list_crowdsec_decisions` read CrowdSec (os-crowdsec plugin): whether it runs, its version, the registered machines and bouncers, the alerts and the active decisions (#302). They only read. The new `crowdsec` feature needs the privilege `page-user-crowdsec`; `create-api-user.mjs` adds it, but leaves it out of a read-only user, because it also allows deleting decisions.
 - `list_ddns_accounts` reads the Dynamic DNS accounts (os-ddclient plugin): provider, host names, interface, and the address and time of the last update (#304). It only reads, and never passes on the user name or password, which the plugin's list contains. The new `ddns` feature needs the privilege `page-services-dyndns`; `create-api-user.mjs` adds it, but leaves it out of a read-only user.
 - `list_dnsmasq_ranges` reads the Dnsmasq DHCP ranges (#306): interface, first and last address or IPv6 prefix, lease time, domain and tag. It only reads, and needs OPNsense 25.1.6 or later. The `dhcp` feature is now called "DHCP (Kea and Dnsmasq)".
+- `list_cron_jobs` reads the cron jobs (#308): schedule, user, the configd action with its parameters, and whether each is enabled. It only reads. The new `cron` feature needs the privilege `page-system-cron`; `create-api-user.mjs` adds it, but leaves it out of a read-only user, because it also allows adding and changing jobs.
 
 ### Internal
 

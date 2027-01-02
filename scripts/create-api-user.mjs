@@ -64,6 +64,7 @@ export const FEATURES = {
   'packet-capture': { read: ['page-diagnostics-packetcapture', 'page-status-interfaces'], write: [], note: 'A user with "Deny config write" cannot start a capture' },
   firmware: { read: ['page-system-firmware-manualupdate', 'page-snapshots'], write: [] },
   backups: { read: ['page-diagnostics-configurationhistory'], write: [] },
+  cron: { read: ['page-system-cron'], write: [], note: 'The privilege also allows adding and changing cron jobs, which run configd actions' },
   monit: { read: ['page-services-monit'], write: [], note: 'From 26.1.11 on, changing Monit needs "All pages"' },
   haproxy: { read: ['page-services-haproxy', 'page-system-certmanager'], write: [] },
   acme: { read: ['page-services-acmeclient'], write: [] },
@@ -116,6 +117,7 @@ export const PRIVILEGES = {
   'page-firewall-nat-portforward-edit': { name: 'Firewall: NAT: Destination NAT', older: '25.x: Firewall: NAT: Port Forward: Edit', gives: 'rolling back the stored rules before 26.1.11 and applying pending rule changes on 26.7, even with "Deny config write"' },
   'page-firewall-nat-1-1-edit': { name: 'Firewall: NAT: 1:1', gives: 'rolling back the stored rules before 26.1.11 and applying pending rule changes on 26.7, even with "Deny config write"' },
   'page-firewall-nat-npt': { name: 'Firewall: NAT: NPTv6', gives: 'rolling back the stored rules before 26.1.11 and applying pending rule changes on 26.7, even with "Deny config write"' },
+  'page-system-cron': { name: 'System: Settings: Cron', gives: 'adding and changing cron jobs, which run configd actions' },
   'page-diagnostics-configurationhistory': { name: 'Diagnostics: Configuration History', gives: 'downloading the whole configuration, with its password hashes and keys, and reverting to an older one' },
   'page-dhcp-kea-v4': { name: 'Services: DHCP: Kea(v4)', gives: 'stopping Kea, even with "Deny config write", and reading the DDNS key secret from 26.1.5 on (kept so a viewer can read leases; the server scrubs the secret from answers, but the key itself can read it)' },
   'page-services-dnsforwarder': { name: 'Services: Dnsmasq DNS/DHCP: Settings', gives: 'stopping Dnsmasq, even with "Deny config write"' },
@@ -194,6 +196,7 @@ export const NOT_READ_ONLY = {
   'page-services-dyndns': {},
   'page-services-monit': {},
   'page-services-haproxy': {},
+  'page-system-cron': {},
   'page-diagnostics-packetcapture': {},
   [CONFIG_HISTORY]: {},
 };

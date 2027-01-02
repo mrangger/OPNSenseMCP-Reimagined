@@ -48,6 +48,7 @@ const CONTROLLERS: Readonly<Record<string, { features: readonly string[]; operat
   'dyndns/accounts': { features: ['ddns'], operate: ['forcerefresh'] },
   'dyndns/service': { features: ['ddns'], operate: ['reconfigure'] },
   'dyndns/settings': { features: ['ddns'] },
+  'cron/settings': { features: ['cron'] },
   'diagnostics/activity': { features: ['system'] },
   'diagnostics/dns': { features: ['dns'] },
   'diagnostics/firewall': { features: ['firewall-log'], operate: ['killstates', 'delstate'] },
