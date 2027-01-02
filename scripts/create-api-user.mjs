@@ -68,6 +68,7 @@ export const FEATURES = {
   haproxy: { read: ['page-services-haproxy', 'page-system-certmanager'], write: [] },
   acme: { read: ['page-services-acmeclient'], write: [] },
   crowdsec: { read: ['page-user-crowdsec'], write: [], note: 'The privilege also allows deleting decisions, which unblocks an address, and stopping CrowdSec' },
+  ddns: { read: ['page-services-dyndns'], write: [], note: 'The privilege also allows changing accounts, and the API lists account passwords (the server does not pass them on)' },
   iac: { read: ['page-interfaces-vlan-edit', 'page-filter-api'], write: [] },
 };
 
@@ -151,6 +152,7 @@ export const PRIVILEGES = {
   'page-services-haproxy': { name: 'Services: HAProxy', gives: 'stopping HAProxy, even with "Deny config write", and reading its user passwords' },
   'page-system-certmanager': { name: 'System: Trust: Certificates', older: 'before 26.7: System: Certificate Manager', gives: 'reading certificate private keys' },
   'page-user-crowdsec': { name: 'Services: CrowdSec', gives: 'deleting decisions (unblocking an address) and stopping CrowdSec, even with "Deny config write"' },
+  'page-services-dyndns': { name: 'Services: Dynamic DNS', gives: 'reading the passwords of the accounts, changing accounts and forcing an address update' },
   'page-services-acmeclient': { name: 'Services: ACME Client', gives: 'reading ACME account keys and DNS provider credentials' },
 };
 
@@ -189,6 +191,7 @@ export const NOT_READ_ONLY = {
   'page-system-certmanager': {},
   'page-services-acmeclient': {},
   'page-user-crowdsec': {},
+  'page-services-dyndns': {},
   'page-services-monit': {},
   'page-services-haproxy': {},
   'page-diagnostics-packetcapture': {},

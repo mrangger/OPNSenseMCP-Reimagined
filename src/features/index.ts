@@ -32,6 +32,7 @@ import monit from './monit.js';
 import haproxy from './haproxy.js';
 import acme from './acme.js';
 import crowdsec from './crowdsec.js';
+import ddns from './ddns.js';
 import ssh from './ssh.js';
 import iac from './iac.js';
 import macro from './macro.js';
@@ -59,6 +60,7 @@ export const FEATURES: readonly Feature[] = [
   haproxy,
   acme,
   crowdsec,
+  ddns,
   ssh,
   iac,
   macro,

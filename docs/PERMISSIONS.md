@@ -164,6 +164,7 @@ The same on every release:
 | Services: DHCP: Kea(v4) | `page-dhcp-kea-v4` |
 | Services: Dnsmasq DNS/DHCP: Log File | `page-diagnostics-logs-dnsmasq` |
 | Services: Dnsmasq DNS/DHCP: Settings | `page-services-dnsforwarder` |
+| Services: Dynamic DNS | `page-services-dyndns` |
 | Services: HAProxy | `page-services-haproxy` |
 | Services: ISC DHCPv4: Leases | `page-status-dhcpleases` |
 | Services: Monit | `page-services-monit` |
@@ -266,6 +267,7 @@ The same on every release:
 | Services: DHCP: Kea(v4) | `page-dhcp-kea-v4` |
 | Services: Dnsmasq DNS/DHCP: Log File | `page-diagnostics-logs-dnsmasq` |
 | Services: Dnsmasq DNS/DHCP: Settings | `page-services-dnsforwarder` |
+| Services: Dynamic DNS | `page-services-dyndns` |
 | Services: HAProxy | `page-services-haproxy` |
 | Services: ISC DHCPv4: Leases | `page-status-dhcpleases` |
 | Services: Monit | `page-services-monit` |
@@ -324,6 +326,7 @@ also needs "Lobby: Dashboard", which lets the server read the OPNsense version.
 | `haproxy` | Services: HAProxy<br>System: Trust: Certificates |  |  |
 | `acme` | Services: ACME Client |  |  |
 | `crowdsec` | Services: CrowdSec |  | The privilege also allows deleting decisions, which unblocks an address, and stopping CrowdSec |
+| `ddns` | Services: Dynamic DNS |  | The privilege also allows changing accounts, and the API lists account passwords (the server does not pass them on) |
 | `ssh` | none | | Uses the SSH account (`OPNSENSE_SSH_*`), not the API user |
 | `iac` | Interfaces: VLAN<br>Firewall: Rules |  |  |
 | `macro` | none | | A macro needs those of the calls it plays |
@@ -394,6 +397,7 @@ also needs "Lobby: Dashboard", which lets the server read the OPNsense version.
 | Services: HAProxy | `page-services-haproxy` |  | stopping HAProxy, even with "Deny config write", and reading its user passwords |
 | System: Trust: Certificates | `page-system-certmanager` | before 26.7: System: Certificate Manager | reading certificate private keys |
 | Services: CrowdSec | `page-user-crowdsec` |  | deleting decisions (unblocking an address) and stopping CrowdSec, even with "Deny config write" |
+| Services: Dynamic DNS | `page-services-dyndns` |  | reading the passwords of the accounts, changing accounts and forcing an address update |
 | Services: ACME Client | `page-services-acmeclient` |  | reading ACME account keys and DNS provider credentials |
 <!-- permissions:end -->
 

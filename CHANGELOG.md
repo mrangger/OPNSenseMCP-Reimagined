@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `list_dns_host_overrides` and `list_dns_forwards` read Unbound's host overrides and query forwarding (#300). They only read, and need OPNsense 25.1 or later.
 - `get_crowdsec_status`, `list_crowdsec_alerts` and `list_crowdsec_decisions` read CrowdSec (os-crowdsec plugin): whether it runs, its version, the registered machines and bouncers, the alerts and the active decisions (#302). They only read. The new `crowdsec` feature needs the privilege `page-user-crowdsec`; `create-api-user.mjs` adds it, but leaves it out of a read-only user, because it also allows deleting decisions.
+- `list_ddns_accounts` reads the Dynamic DNS accounts (os-ddclient plugin): provider, host names, interface, and the address and time of the last update (#304). It only reads, and never passes on the user name or password, which the plugin's list contains. The new `ddns` feature needs the privilege `page-services-dyndns`; `create-api-user.mjs` adds it, but leaves it out of a read-only user.
 
 ### Internal
 
