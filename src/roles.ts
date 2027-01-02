@@ -61,6 +61,8 @@ const CONTROLLERS: Readonly<Record<string, { features: readonly string[]; operat
   'diagnostics/traceroute': { features: ['diagnostics'], operate: ['set'] },
   'diagnostics/traffic': { features: ['interfaces', 'diagnostics'] },
   'dnsmasq/leases': { features: ['dhcp', 'devices'] },
+  // Holds the DNS hosts and domains too, which the dhcp permission does not cover: any request that is not a tool's own needs admin.
+  'dnsmasq/settings': { features: ['dhcp'], admin: true },
   'firewall/alias': { features: ['firewall-aliases'], operate: ['reconfigure'] },
   'firewall/aliasutil': { features: ['firewall-aliases'], operate: ['add', 'delete', 'flush'] },
   'firewall/category': { features: ['firewall-rules'] },
