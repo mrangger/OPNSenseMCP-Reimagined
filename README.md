@@ -118,9 +118,6 @@ Four MCP prompts walk the agent through common jobs using the tools above:
 - Kea DHCP leases, subnets and static reservations
 - DNS blocklist configuration, including the DNSBL allowlist, recorded DNS queries and statistics, and a blocklist test; Unbound host overrides and query forwarding (read only)
 - HAProxy load balancer (plugin), ACME certificates (plugin) and CrowdSec alerts and decisions, and Dynamic DNS accounts (plugin, read only)
-- Monit services, tests and alerts
-- DNS blocklist configuration, including the DNSBL allowlist, recorded DNS queries and statistics, and a blocklist test
-- HAProxy load balancer (plugin) and ACME certificates (plugin)
 - Monit services, tests and alerts; cron jobs (read only)
 - Configuration backups, plus the firewall's own config history, what changed between two revisions (secrets blanked), and revert
 - Infrastructure as Code: plan, apply and destroy a set of VLANs and rules
